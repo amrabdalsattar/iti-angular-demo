@@ -1,0 +1,16 @@
+.carousel-box {
+  width: min(100%, 700px);
+  height: 400px;
+  overflow: hidden;
+  margin: auto;
+  border-radius: 8px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+  background-color: #f8f9fa;
+}
+
+.carousel-image {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+}
