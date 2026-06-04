@@ -1,4 +1,4 @@
-import { Component, OnDestroy } from '@angular/core';
+import { Component, computed, signal } from '@angular/core';
 import { ImagesStore } from '../../models/images-store';
 
 @Component({
@@ -7,49 +7,45 @@ import { ImagesStore } from '../../models/images-store';
   templateUrl: './carousel-slider.html',
   styleUrl: './carousel-slider.css',
 })
-export class CarouselSlider implements OnDestroy {
+export class CarouselSlider {
   images: string[];
-  currentIndex = 0;
-  private intervalId: ReturnType<typeof setInterval> | null = null;
+  currentIndex = signal(0);
+  currentImage = computed(() => this.images[this.currentIndex()]);
+  private interval: ReturnType<typeof setInterval> | null = null;
 
   constructor() {
     const store = new ImagesStore();
     this.images = store.images;
-  }
-
-  get currentImage(): string {
-    return this.images[this.currentIndex];
+    this.display();
   }
 
   display(): void {
-    if (this.intervalId) {
+    if (this.interval) {
       return;
     }
 
-    this.intervalId = setInterval(() => {
+    this.interval = setInterval(() => {
       this.next();
     }, 2000);
   }
 
   stop(): void {
-    if (!this.intervalId) {
+    if (!this.interval) {
       return;
     }
 
-    clearInterval(this.intervalId);
-    this.intervalId = null;
+    clearInterval(this.interval);
+    this.interval = null;
   }
 
   next(): void {
-    this.currentIndex = (this.currentIndex + 1) % this.images.length;
+    this.currentIndex.update((index) => (index + 1) % this.images.length);
   }
 
   previous(): void {
-    this.currentIndex =
-      (this.currentIndex - 1 + this.images.length) % this.images.length;
+    this.currentIndex.update(
+      (index) => (index - 1 + this.images.length) % this.images.length,
+    );
   }
 
-  ngOnDestroy(): void {
-    this.stop();
-  }
 }

@@ -1,9 +1,10 @@
 import { Component, signal } from '@angular/core';
-import { Home } from '../components/home/home';
+import { CarouselSlider } from '../components/carousel-slider/carousel-slider';
+
 
 @Component({
   selector: 'app-root',
-  imports: [Home],
+  imports: [CarouselSlider],
   templateUrl: './app.html',
   styleUrl: './app.css'
 })
