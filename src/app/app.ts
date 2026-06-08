@@ -1,9 +1,10 @@
 import { Component, signal } from '@angular/core';
-import { Home } from '../components/home/home';
+import { RouterOutlet, RouterLink } from '@angular/router';
+import { ThemeToggleDirective } from '../directives/theme-toggle.directive';
 
 @Component({
   selector: 'app-root',
-  imports: [Home],
+  imports: [RouterOutlet, RouterLink, ThemeToggleDirective],
   templateUrl: './app.html',
   styleUrl: './app.css'
 })

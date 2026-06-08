@@ -1,1 +1,15 @@
-<app-home></app-home>
+<header class="bg-body-tertiary border-bottom py-3">
+    <div class="container d-flex justify-content-between align-items-center">
+        <a routerLink="/" class="text-decoration-none text-body fs-4 fw-bold">
+            ITI Shop
+        </a>
+        <button appThemeToggle class="btn btn-outline-secondary d-flex align-items-center gap-2">
+
+            <span>Toggle Theme</span>
+        </button>
+    </div>
+</header>
+
+<main class="container py-4">
+    <router-outlet></router-outlet>
+</main>

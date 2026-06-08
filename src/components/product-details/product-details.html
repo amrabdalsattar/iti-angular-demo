@@ -1,0 +1,86 @@
+<div class="container py-4">
+  <!-- Back Button -->
+  <div class="mb-4">
+    <a routerLink="/" class="text-decoration-none d-inline-flex align-items-center gap-1">
+      &larr; Back to Products
+    </a>
+  </div>
+
+  @if (product(); as prod) {
+    <div class="card shadow-sm p-4">
+      <div class="row g-4">
+        
+        <!-- Left: Image Gallery -->
+        <div class="col-12 col-md-6 text-center">
+          <div class="bg-light rounded p-3 mb-3 d-flex align-items-center justify-content-center overflow-hidden" style="height: 300px;">
+            <img [src]="selectedImage()" 
+                 [alt]="prod.title" 
+                 (click)="toggleZoom()"
+                 class="img-fluid rounded border transition-all duration-300" 
+                 [style.transform]="isZoomed() ? 'scale(1.8)' : 'scale(1)'"
+                 [style.cursor]="isZoomed() ? 'zoom-out' : 'zoom-in'"
+                 style="max-height: 100%; object-fit: contain; transform-origin: center;">
+          </div>
+          
+          <!-- Image Thumbnails -->
+          @if (prod.images && prod.images.length > 1) {
+            <div class="d-flex gap-2 justify-content-center">
+              @for (img of prod.images; track img) {
+                <button (click)="selectImage(img)" 
+                        class="p-0 border rounded overflow-hidden" 
+                        [class.border-primary]="selectedImage() === img"
+                        style="width: 60px; height: 60px;">
+                  <img [src]="img" class="w-100 h-100 object-fit-cover">
+                </button>
+              }
+            </div>
+          }
+        </div>
+
+        <!-- Right: Info -->
+        <div class="col-12 col-md-6">
+          <div class="mb-2">
+            <span class="badge bg-secondary me-2">{{ prod.brand }}</span>
+            <span class="badge bg-info">{{ prod.category }}</span>
+          </div>
+
+          <h1 class="fw-bold mb-2">{{ prod.title }}</h1>
+          
+          @if (prod.rating) {
+            <p class="text-warning">&#9733; {{ prod.rating }} / 5 <span class="text-muted small">(Rating)</span></p>
+          }
+
+          <hr>
+
+          <div class="my-3">
+            <span class="text-muted small d-block">Price</span>
+            <span class="fs-2 fw-bold text-primary">${{ prod.price }}</span>
+          </div>
+
+          <div class="mb-4">
+            <strong>Stock Status: </strong>
+            @if (prod.stock > 0) {
+              <span class="text-success fw-bold">In Stock ({{ prod.stock }} left)</span>
+            } @else {
+              <span class="text-danger fw-bold">Out Of Stock</span>
+            }
+          </div>
+
+          <div class="mb-4">
+            <h5 class="fw-bold text-muted small">Description</h5>
+            <p class="text-secondary">{{ prod.description }}</p>
+          </div>
+
+          <a routerLink="/" class="btn btn-primary">Continue Shopping</a>
+        </div>
+
+      </div>
+    </div>
+  } @else {
+    <div class="card p-5 text-center shadow-sm">
+      <h3 class="fw-bold text-danger mb-3">Product Not Found</h3>
+      <p class="text-muted mb-4">The product you are trying to view does not exist or has been removed.</p>
+      <a routerLink="/" class="btn btn-primary px-4">Back to Products</a>
+    </div>
+  }
+</div>
