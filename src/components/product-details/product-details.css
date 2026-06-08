@@ -1,1 +1,36 @@
-/* Custom styles for ProductDetails component if needed */
+/* Custom styles for ProductDetails component */
+
+/* `:host-context(.dark)` — the parent (app root) has class '.dark' when dark
+   mode is toggled. These rules apply to elements inside this child component. */
+
+:host-context(.dark) .card {
+  background-color: #212529;
+  border-color: #343a40;
+  color: #f8f9fa;
+}
+
+:host-context(.dark) .bg-light {
+  background-color: #2b3035 !important;
+}
+
+:host-context(.dark) .text-muted {
+  color: #adb5bd !important;
+}
+
+:host-context(.dark) .text-secondary {
+  color: #adb5bd !important;
+}
+
+:host-context(.dark) hr {
+  border-color: #343a40;
+}
+
+:host-context(.dark) .btn-outline-secondary {
+  color: #adb5bd;
+  border-color: #495057;
+}
+
+:host-context(.dark) .btn-outline-secondary:hover {
+  background-color: #343a40;
+  color: #ffffff;
+}

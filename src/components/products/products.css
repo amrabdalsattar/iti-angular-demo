@@ -1,1 +1,40 @@
-/* Custom styles for Products component if needed */
+/* Custom styles for Products component */
+
+/* `:host-context(.dark)` — styles defined in the PARENT component's CSS
+   that propagate INTO this child component's DOM elements.
+   The selector matches when any ancestor element has the '.dark' class. */
+
+:host-context(.dark) .card {
+  background-color: #212529;
+  border-color: #343a40;
+  color: #f8f9fa;
+}
+
+:host-context(.dark) .card .text-muted {
+  color: #adb5bd !important;
+}
+
+:host-context(.dark) .card .text-secondary {
+  color: #adb5bd !important;
+}
+
+:host-context(.dark) .card .text-dark {
+  color: #f8f9fa !important;
+}
+
+:host-context(.dark) .card .border-top {
+  border-color: #343a40 !important;
+}
+
+:host-context(.dark) .card .bg-light {
+  background-color: #2b3035 !important;
+}
+
+:host-context(.dark) .card .form-check-input {
+  background-color: #2b3035;
+  border-color: #6c757d;
+}
+
+:host-context(.dark) .card-body {
+  background-color: #212529;
+}

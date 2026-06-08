@@ -1,0 +1,32 @@
+.error-container {
+  background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+  transition: background 0.3s ease;
+}
+
+.error-card {
+  background-color: #ffffff;
+  border-color: #dee2e6;
+  max-width: 500px;
+  width: 100%;
+  transition: all 0.3s ease;
+}
+
+.max-w-md {
+  max-width: 28rem;
+}
+
+/* `:host-context(.dark)` targets component elements when the body/html has class '.dark' */
+:host-context(.dark) .error-container {
+  background: linear-gradient(135deg, #121212 0%, #1e1e1e 100%);
+}
+
+:host-context(.dark) .error-card {
+  background-color: #212529;
+  border-color: #343a40;
+  color: #f8f9fa;
+  box-shadow: 0 1rem 3rem rgba(0, 0, 0, 0.475) !important;
+}
+
+:host-context(.dark) .text-secondary {
+  color: #adb5bd !important;
+}

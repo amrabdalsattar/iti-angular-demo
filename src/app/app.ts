@@ -1,6 +1,7 @@
-import { Component, signal } from '@angular/core';
-import { RouterOutlet, RouterLink } from '@angular/router';
+import { Component, OnInit, signal } from '@angular/core';
+import { RouterOutlet, RouterLink, Router, NavigationEnd, ActivatedRoute } from '@angular/router';
 import { ThemeToggleDirective } from '../directives/theme-toggle.directive';
+import { filter } from 'rxjs/operators';
 
 @Component({
   selector: 'app-root',
@@ -8,6 +9,23 @@ import { ThemeToggleDirective } from '../directives/theme-toggle.directive';
   templateUrl: './app.html',
   styleUrl: './app.css'
 })
-export class App {
+export class App implements OnInit {
   protected readonly title = signal('iti-angular-demo');
+  hideNavbar = signal(false);
+
+  constructor(private router: Router, private activatedRoute: ActivatedRoute) {}
+
+  ngOnInit() {
+    this.router.events
+      .pipe(filter(event => event instanceof NavigationEnd))
+      .subscribe(() => {
+        // Walk down the route tree to find the deepest activated child route
+        let route = this.activatedRoute;
+        while (route.firstChild) {
+          route = route.firstChild;
+        }
+        const hideNavbar = route.snapshot.data?.['hideNavbar'] === true;
+        this.hideNavbar.set(hideNavbar);
+      });
+  }
 }

@@ -1,27 +1,25 @@
 import { Component, OnInit, signal } from '@angular/core';
 import { ActivatedRoute, RouterLink } from '@angular/router';
-import { Product } from '../../models/product.model';
-import { PRODUCTS } from '../../data/products';
-import { ImgZoomDirective } from '../../directives/img-zoom.directive';
+import { ProductService } from '../../services/product.service';
 
 @Component({
   selector: 'app-product-details',
-  imports: [RouterLink, ImgZoomDirective],
+  imports: [RouterLink],
   templateUrl: './product-details.html',
   styleUrl: './product-details.css'
 })
 export class ProductDetails implements OnInit {
-  product = signal<Product | undefined>(undefined);
+  product = signal<ReturnType<ProductService['getProductById']>>(undefined);
   selectedImage = signal<string>('');
   isZoomed = signal<boolean>(false);
 
-  constructor(private route: ActivatedRoute) {}
+  constructor(private route: ActivatedRoute, private productService: ProductService) {}
 
   ngOnInit() {
     const idParam = this.route.snapshot.paramMap.get('id');
     if (idParam) {
       const id = parseInt(idParam, 10);
-      const foundProduct = PRODUCTS.find(p => p.id === id);
+      const foundProduct = this.productService.getProductById(id);
       this.product.set(foundProduct);
       if (foundProduct) {
         this.selectedImage.set(foundProduct.thumbnail);
@@ -31,7 +29,7 @@ export class ProductDetails implements OnInit {
 
   selectImage(imgUrl: string) {
     this.selectedImage.set(imgUrl);
-    this.isZoomed.set(false); // Reset zoom when switching images
+    this.isZoomed.set(false);
   }
 
   toggleZoom() {

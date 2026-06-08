@@ -1,0 +1,123 @@
+<div class="product-form-container py-5 px-3 min-vh-100">
+  <div class="card form-card shadow-lg p-4 mx-auto" style="max-width: 650px; border-radius: 1rem;">
+    <h2 class="mb-3 text-center fw-bold form-title">
+      {{ isEditMode() ? 'Edit Product' : 'Add New Product' }}
+    </h2>
+    <p class="text-center text-muted mb-4 subtitle">Fill out the information below to save the product.</p>
+    <hr class="mb-4">
+
+    <form #productForm="ngForm" (ngSubmit)="saveProduct(productForm)" novalidate>
+      <!-- Title -->
+      <div class="mb-3">
+        <label for="title" class="form-label fw-semibold">Product Title <span class="text-danger">*</span></label>
+        <input type="text" id="title" name="title" class="form-control"
+               [(ngModel)]="productModel.title" #title="ngModel"
+               required minlength="3" placeholder="e.g. Essence Mascara Lash Princess"
+               [class.is-invalid]="title.invalid && (title.touched || productForm.submitted)">
+        <div class="invalid-feedback">
+          @if (title.errors?.['required']) {
+            Title is required.
+          } @else if (title.errors?.['minlength']) {
+            Title must be at least 3 characters long.
+          }
+        </div>
+      </div>
+
+      <!-- Row for Brand and Category -->
+      <div class="row">
+        <!-- Brand -->
+        <div class="col-md-6 mb-3">
+          <label for="brand" class="form-label fw-semibold">Brand</label>
+          <input type="text" id="brand" name="brand" class="form-control"
+                 [(ngModel)]="productModel.brand" placeholder="e.g. Essence">
+        </div>
+
+        <!-- Category -->
+        <div class="col-md-6 mb-3">
+          <label for="category" class="form-label fw-semibold">Category <span class="text-danger">*</span></label>
+          <select id="category" name="category" class="form-select"
+                  [(ngModel)]="productModel.category" required #category="ngModel"
+                  [class.is-invalid]="category.invalid && (category.touched || productForm.submitted)">
+            <option value="beauty">Beauty</option>
+            <option value="fragrances">Fragrances</option>
+            <option value="furniture">Furniture</option>
+            <option value="groceries">Groceries</option>
+            <option value="home-decoration">Home Decoration</option>
+          </select>
+          <div class="invalid-feedback">
+            Category is required.
+          </div>
+        </div>
+      </div>
+
+      <!-- Row for Price and Stock -->
+      <div class="row">
+        <!-- Price -->
+        <div class="col-md-6 mb-3">
+          <label for="price" class="form-label fw-semibold">Price ($) <span class="text-danger">*</span></label>
+          <input type="number" id="price" name="price" class="form-control"
+                 [(ngModel)]="productModel.price" #price="ngModel"
+                 required min="0.01" placeholder="9.99"
+                 [class.is-invalid]="price.invalid && (price.touched || productForm.submitted)">
+          <div class="invalid-feedback">
+            @if (price.errors?.['required']) {
+              Price is required.
+            } @else if (price.errors?.['min']) {
+              Price must be greater than 0.
+            }
+          </div>
+        </div>
+
+        <!-- Stock -->
+        <div class="col-md-6 mb-3">
+          <label for="stock" class="form-label fw-semibold">Stock Quantity <span class="text-danger">*</span></label>
+          <input type="number" id="stock" name="stock" class="form-control"
+                 [(ngModel)]="productModel.stock" #stock="ngModel"
+                 required min="0" placeholder="50"
+                 [class.is-invalid]="stock.invalid && (stock.touched || productForm.submitted)">
+          <div class="invalid-feedback">
+            @if (stock.errors?.['required']) {
+              Stock quantity is required.
+            } @else if (stock.errors?.['min']) {
+              Stock must be 0 or greater.
+            }
+          </div>
+        </div>
+      </div>
+
+      <!-- Thumbnail URL -->
+      <div class="mb-3">
+        <label for="thumbnail" class="form-label fw-semibold">Thumbnail Image URL</label>
+        <input type="url" id="thumbnail" name="thumbnail" class="form-control"
+               [(ngModel)]="productModel.thumbnail" placeholder="https://example.com/image.jpg">
+        <div class="form-text text-muted">
+          Leave blank to use a default placeholder image.
+        </div>
+      </div>
+
+      <!-- Description -->
+      <div class="mb-4">
+        <label for="description" class="form-label fw-semibold">Description <span class="text-danger">*</span></label>
+        <textarea id="description" name="description" class="form-control" rows="4"
+                  [(ngModel)]="productModel.description" #description="ngModel"
+                  required minlength="10" placeholder="Describe the product details..."
+                  [class.is-invalid]="description.invalid && (description.touched || productForm.submitted)"></textarea>
+        <div class="invalid-feedback">
+          @if (description.errors?.['required']) {
+            Description is required.
+          } @else if (description.errors?.['minlength']) {
+            Description must be at least 10 characters long.
+          }
+        </div>
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="d-flex justify-content-end gap-2 pt-3 border-top">
+        <a routerLink="/" class="btn btn-outline-secondary px-4 py-2" style="border-radius: 0.5rem;">Cancel</a>
+        <button type="submit" class="btn btn-primary px-4 py-2" style="border-radius: 0.5rem;">
+          {{ isEditMode() ? 'Update Product' : 'Add Product' }}
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
