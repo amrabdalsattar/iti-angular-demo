@@ -1,4 +1,4 @@
-import { Component, computed, signal } from '@angular/core';
+import { Component, signal } from '@angular/core';
 import { ImagesStore } from '../../models/images-store';
 
 @Component({
@@ -10,7 +10,6 @@ import { ImagesStore } from '../../models/images-store';
 export class CarouselSlider {
   images: string[];
   currentIndex = signal(0);
-  currentImage = computed(() => this.images[this.currentIndex()]);
   private interval: ReturnType<typeof setInterval> | null = null;
 
   constructor() {
