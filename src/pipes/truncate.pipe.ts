@@ -5,7 +5,7 @@ import { Pipe, PipeTransform } from '@angular/core';
   standalone: true
 })
 export class TruncateWordsPipe implements PipeTransform {
-  transform(value: string, limit: number = 3): string {
+  transform(value: string, limit: number = 8): string {
     if (!value) return '';
     const words = value.split(/\s+/);
     if (words.length <= limit) {

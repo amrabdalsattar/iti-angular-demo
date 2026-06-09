@@ -45,10 +45,12 @@ export class Products {
 
       const matchesCat = !cat || p.category === cat;
 
-      const matchesStock =
-        stock === 'all' ? true :
-          stock === 'instock' ? p.stock > 0 :
-            p.stock === 0;
+      let matchesStock = true;
+      if (stock === 'instock') {
+        matchesStock = p.stock > 0;
+      } else if (stock === 'outofstock') {
+        matchesStock = p.stock === 0;
+      }
 
       return matchesSearch && matchesCat && matchesStock;
     });
