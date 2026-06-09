@@ -1,22 +1,97 @@
 <div class="container py-4">
   <div class="text-center mb-4">
     <h1 class="display-5 fw-bold">Our Products</h1>
-    <p class="text-muted">Select products to compare and buy items to calculate your total.</p>
   </div>
 
-  <!-- Actions Bar -->
+
+  <!-- ── Filter / Sort Bar ──────────────────────────────────────────── -->
+  <div class="filter-bar card shadow-sm mb-4 p-3">
+    <div class="row g-2 align-items-end">
+
+
+      <!-- Search -->
+      <div class="col-12 col-md-4">
+        <label for="searchInput" class="form-label fw-semibold small mb-1">Search</label>
+        <div class="input-group">
+          <span class="input-group-text">
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="currentColor" viewBox="0 0 16 16">
+              <path
+                d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001q.044.06.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1 1 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0" />
+            </svg>
+          </span>
+          <input id="searchInput" type="text" class="form-control" placeholder="Search by name, brand, category…"
+            [ngModel]="searchQuery()" (ngModelChange)="searchQuery.set($event)">
+        </div>
+      </div>
+
+      <!-- Category -->
+      <div class="col-6 col-md-2">
+        <label for="categoryFilter" class="form-label fw-semibold small mb-1">Category</label>
+        <select id="categoryFilter" class="form-select" [ngModel]="selectedCategory()"
+          (ngModelChange)="selectedCategory.set($event)">
+          <option value="">All Categories</option>
+          @for (cat of categories(); track cat) {
+          <option [value]="cat">{{ cat }}</option>
+          }
+        </select>
+      </div>
+
+      <!-- Stock -->
+      <div class="col-6 col-md-2">
+        <label for="stockFilter" class="form-label fw-semibold small mb-1">Availability</label>
+        <select id="stockFilter" class="form-select" [ngModel]="stockFilter()"
+          (ngModelChange)="stockFilter.set($event)">
+          <option value="all">All</option>
+          <option value="instock">In Stock</option>
+          <option value="outofstock">Out of Stock</option>
+        </select>
+      </div>
+
+      <!-- Sort -->
+      <div class="col-6 col-md-2">
+        <label for="sortBy" class="form-label fw-semibold small mb-1">Sort By</label>
+        <select id="sortBy" class="form-select" [ngModel]="sortBy()" (ngModelChange)="sortBy.set($event)">
+          <option value="default">Default</option>
+          <option value="price-asc">Price: Low → High</option>
+          <option value="price-desc">Price: High → Low</option>
+          <option value="name-asc">Name: A → Z</option>
+          <option value="name-desc">Name: Z → A</option>
+        </select>
+      </div>
+
+      <!-- Clear Button -->
+      <div class="col-6 col-md-2 d-flex align-items-end">
+        @if (hasActiveFilters) {
+        <button class="btn btn-outline-secondary w-100" (click)="clearFilters()">
+          ✕ Clear Filters
+        </button>
+        }
+      </div>
+    </div>
+
+    <!-- Results count -->
+    <div class="mt-2 small text-muted filter-result-info">
+      Showing <strong>{{ filteredProducts().length }}</strong> of <strong>{{ products().length }}</strong> products
+      @if (hasActiveFilters) {
+      <span class="ms-1">— <span class="text-primary fw-semibold">filters active</span></span>
+      }
+    </div>
+  </div>
+
+  <!-- ── Actions Bar ────────────────────────────────────────────────── -->
   <div class="d-flex justify-content-end mb-3">
     <a routerLink="/product/new" class="btn btn-success d-flex align-items-center gap-2">
       <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
-        <path d="M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14m0 1A8 8 0 1 0 8 0a8 8 0 0 0 0 16"/>
-        <path d="M8 4a.5.5 0 0 1 .5.5v3h3a.5.5 0 0 1 0 1h-3v3a.5.5 0 0 1-1 0v-3h-3a.5.5 0 0 1 0-1h3v-3A.5.5 0 0 1 8 4"/>
+        <path d="M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14m0 1A8 8 0 1 0 8 0a8 8 0 0 0 0 16" />
+        <path
+          d="M8 4a.5.5 0 0 1 .5.5v3h3a.5.5 0 0 1 0 1h-3v3a.5.5 0 0 1-1 0v-3h-3a.5.5 0 0 1 0-1h3v-3A.5.5 0 0 1 8 4" />
       </svg>
       Add New Product
     </a>
   </div>
 
-  <!-- Bottom Total Price Card -->
-  <div class="card my-4 shadow-sm">
+  <!-- ── Summary Card ───────────────────────────────────────────────── -->
+  <div class="card my-3 shadow-sm">
     <div class="card-body d-flex flex-column flex-sm-row justify-content-between align-items-center gap-3">
       <div class="d-flex align-items-center gap-3">
         <span class="badge bg-primary fs-6">Selected: {{ selectedProducts().size }}</span>
@@ -29,9 +104,23 @@
     </div>
   </div>
 
-  <!-- Product Cards Grid -->
+  <!-- ── Empty State ────────────────────────────────────────────────── -->
+  @if (filteredProducts().length === 0) {
+  <div class="text-center py-5">
+    <svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" fill="currentColor"
+      class="text-muted mb-3 d-block mx-auto" viewBox="0 0 16 16">
+      <path
+        d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001q.044.06.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1 1 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0" />
+    </svg>
+    <h4 class="fw-bold text-muted">No products found</h4>
+    <p class="text-muted">Try adjusting your search or filters.</p>
+    <button class="btn btn-primary" (click)="clearFilters()">Clear All Filters</button>
+  </div>
+  }
+
+  <!-- ── Product Cards Grid ─────────────────────────────────────────── -->
   <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
-    @for (product of products(); track product.id) {
+    @for (product of filteredProducts(); track product.id) {
     <div class="col">
       <div class="card h-100 shadow-sm" [class.border-primary]="isSelected(product.id)">
 
@@ -51,7 +140,7 @@
         <div class="card-body d-flex flex-column">
           <!-- Brand & Category -->
           <div class="mb-2 text-muted small">
-            <span class="fw-bold uppercase">{{ product.brand }}</span> | <span>{{ product.category }}</span>
+            <span class="fw-bold">{{ product.brand }}</span> | <span>{{ product.category }}</span>
           </div>
 
           <!-- Title -->
@@ -68,14 +157,13 @@
             </label>
           </div>
 
-          <!-- Description with custom pipe and toggle -->
+          <!-- Description -->
           <p class="card-text text-secondary flex-grow-1 small">
             @if (isDescriptionExpanded(product.id)) {
             {{ product.description }}
             } @else {
             {{ product.description | truncateWords }}
             }
-
             <button (click)="toggleDescription(product.id)"
               class="btn btn-link btn-sm p-0 d-block mt-1 text-decoration-none fw-bold">
               {{ isDescriptionExpanded(product.id) ? 'Show Less' : 'See More' }}
@@ -84,44 +172,25 @@
 
           <!-- Bottom Actions -->
           <div class="d-flex align-items-center justify-content-between pt-2 border-top">
-            <span class="fs-4 fw-bold text-dark dark:text-light">${{ product.price }}</span>
+            <span class="fs-4 fw-bold">${{ product.price }}</span>
 
             <div class="d-flex gap-2 flex-wrap justify-content-end">
-              <a [routerLink]="['/product', product.id]" class="btn btn-outline-secondary btn-sm">
-                Details
-              </a>
-
-              <!-- Edit Button -->
-              <a [routerLink]="['/product', product.id, 'edit']" class="btn btn-outline-primary btn-sm">
-                Edit
-              </a>
-
-              <!-- Delete Button -->
-              <button (click)="deleteProduct(product.id)" class="btn btn-outline-danger btn-sm">
-                Delete
-              </button>
+              <a [routerLink]="['/product', product.id]" class="btn btn-outline-secondary btn-sm">Details</a>
+              <a [routerLink]="['/product', product.id, 'edit']" class="btn btn-outline-primary btn-sm">Edit</a>
+              <button (click)="deleteProduct(product.id)" class="btn btn-outline-danger btn-sm">Delete</button>
 
               @if (product.stock === 0) {
-              <button class="btn btn-secondary btn-sm" disabled>
-                Out Of Stock
-              </button>
+              <button class="btn btn-secondary btn-sm" disabled>Out Of Stock</button>
               } @else if (isPurchased(product.id)) {
-              <button class="btn btn-success btn-sm" disabled>
-                Bought
-              </button>
+              <button class="btn btn-success btn-sm" disabled>Bought</button>
               } @else {
-              <button (click)="buyProduct(product.id)" class="btn btn-primary btn-sm">
-                Buy
-              </button>
+              <button (click)="buyProduct(product.id)" class="btn btn-primary btn-sm">Buy</button>
               }
             </div>
           </div>
-
         </div>
       </div>
     </div>
     }
   </div>
-
-
 </div>
