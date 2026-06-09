@@ -1,9 +1,4 @@
-<div class="container py-4">
-  <div class="text-center mb-4">
-    <h1 class="display-5 fw-bold">Our Products</h1>
-  </div>
-
-
+<div class="container py-4 products-page">
   <!-- ── Filter / Sort Bar ──────────────────────────────────────────── -->
   <div class="filter-bar card shadow-sm mb-4 p-3">
     <div class="row g-2 align-items-end">
@@ -118,38 +113,48 @@
   </div>
   }
 
-  <!-- ── Product Cards Grid ─────────────────────────────────────────── -->
-  <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+  <!-- ── Product List ───────────────────────────────────────────────── -->
+  <div class="product-list">
     @for (product of filteredProducts(); track product.id) {
-    <div class="col">
-      <div class="card h-100 shadow-sm" [class.border-primary]="isSelected(product.id)">
+    <article class="product-list-item" [class.product-list-item-selected]="isSelected(product.id)">
 
-        <!-- Image Section -->
-        <div class="position-relative overflow-hidden bg-light" style="height: 200px;">
-          <img [src]="product.thumbnail" [alt]="product.title" appImgZoom class="w-100 h-100 object-fit-cover"
-            [routerLink]="['/product', product.id]">
+      <!-- Image Section -->
+      <div class="product-list-media bg-light">
+        <img [src]="product.thumbnail" [alt]="product.title" appImgZoom [routerLink]="['/product', product.id]">
+        <span class="badge product-stock-badge" [class.bg-success]="product.stock > 0"
+          [class.bg-danger]="product.stock === 0">
+          {{ product.stock > 0 ? 'In Stock (' + product.stock + ')' : 'Out Of Stock' }}
+        </span>
+      </div>
 
-          <!-- Stock Badge -->
-          <span class="position-absolute top-0 end-0 m-2 badge" [class.bg-success]="product.stock > 0"
-            [class.bg-danger]="product.stock === 0">
-            {{ product.stock > 0 ? 'In Stock (' + product.stock + ')' : 'Out Of Stock' }}
-          </span>
-        </div>
-
-        <!-- Card Body -->
-        <div class="card-body d-flex flex-column">
-          <!-- Brand & Category -->
-          <div class="mb-2 text-muted small">
-            <span class="fw-bold">{{ product.brand }}</span> | <span>{{ product.category }}</span>
+      <div class="product-list-content">
+        <div class="product-list-main">
+          <div class="product-meta text-muted small">
+            <span class="fw-bold">{{ product.brand }}</span>
+            <span>{{ product.category }}</span>
           </div>
 
-          <!-- Title -->
-          <h5 class="card-title fw-bold cursor-pointer" [routerLink]="['/product', product.id]">
+          <h5 class="product-title cursor-pointer" [routerLink]="['/product', product.id]">
             {{ product.title }}
           </h5>
 
-          <!-- Checkbox Multi-selection -->
-          <div class="form-check mb-2">
+          <p class="product-description text-secondary small">
+            @if (isDescriptionExpanded(product.id)) {
+            {{ product.description }}
+            } @else {
+            {{ product.description | truncateWords }}
+            }
+            <button (click)="toggleDescription(product.id)"
+              class="btn btn-link btn-sm p-0 ms-1 text-decoration-none fw-bold">
+              {{ isDescriptionExpanded(product.id) ? 'Show Less' : 'See More' }}
+            </button>
+          </p>
+        </div>
+
+        <div class="product-list-side">
+          <div class="product-price">${{ product.price }}</div>
+
+          <div class="form-check product-check">
             <input type="checkbox" [checked]="isSelected(product.id)" (change)="toggleSelection(product.id, $event)"
               class="form-check-input" id="check-{{ product.id }}">
             <label class="form-check-label text-muted small" for="check-{{ product.id }}">
@@ -157,40 +162,22 @@
             </label>
           </div>
 
-          <!-- Description -->
-          <p class="card-text text-secondary flex-grow-1 small">
-            @if (isDescriptionExpanded(product.id)) {
-            {{ product.description }}
+          <div class="product-actions">
+            <a [routerLink]="['/product', product.id]" class="btn btn-outline-secondary btn-sm">Details</a>
+            <a [routerLink]="['/product', product.id, 'edit']" class="btn btn-outline-primary btn-sm">Edit</a>
+            <button (click)="deleteProduct(product.id)" class="btn btn-outline-danger btn-sm">Delete</button>
+
+            @if (product.stock === 0) {
+            <button class="btn btn-secondary btn-sm" disabled>Out Of Stock</button>
+            } @else if (isPurchased(product.id)) {
+            <button class="btn btn-success btn-sm" disabled>Bought</button>
             } @else {
-            {{ product.description | truncateWords }}
+            <button (click)="buyProduct(product.id)" class="btn btn-primary btn-sm">Buy</button>
             }
-            <button (click)="toggleDescription(product.id)"
-              class="btn btn-link btn-sm p-0 d-block mt-1 text-decoration-none fw-bold">
-              {{ isDescriptionExpanded(product.id) ? 'Show Less' : 'See More' }}
-            </button>
-          </p>
-
-          <!-- Bottom Actions -->
-          <div class="d-flex align-items-center justify-content-between pt-2 border-top">
-            <span class="fs-4 fw-bold">${{ product.price }}</span>
-
-            <div class="d-flex gap-2 flex-wrap justify-content-end">
-              <a [routerLink]="['/product', product.id]" class="btn btn-outline-secondary btn-sm">Details</a>
-              <a [routerLink]="['/product', product.id, 'edit']" class="btn btn-outline-primary btn-sm">Edit</a>
-              <button (click)="deleteProduct(product.id)" class="btn btn-outline-danger btn-sm">Delete</button>
-
-              @if (product.stock === 0) {
-              <button class="btn btn-secondary btn-sm" disabled>Out Of Stock</button>
-              } @else if (isPurchased(product.id)) {
-              <button class="btn btn-success btn-sm" disabled>Bought</button>
-              } @else {
-              <button (click)="buyProduct(product.id)" class="btn btn-primary btn-sm">Buy</button>
-              }
-            </div>
           </div>
         </div>
       </div>
-    </div>
+    </article>
     }
   </div>
 </div>
