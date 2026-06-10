@@ -48,6 +48,8 @@ export class ProductService {
   }
 
   addProduct(productData: Partial<Product>): Observable<Product> {
+    this.loadingSignal.set(true);
+    this.errorSignal.set('');
     const currentProducts = this.productsSignal();
     const newId = currentProducts.length > 0 ? Math.max(...currentProducts.map(p => p.id)) + 1 : 1;
     
@@ -83,11 +85,14 @@ export class ProductService {
 
     return this.http.post<Product>(this.apiUrl, newProduct).pipe(
       tap(product => this.productsSignal.set([product, ...currentProducts])),
+      finalize(() => this.loadingSignal.set(false)),
       catchError(error => this.handleError(error, 'Unable to add product.'))
     );
   }
 
   updateProduct(id: number, updatedData: Partial<Product>): Observable<Product> {
+    this.loadingSignal.set(true);
+    this.errorSignal.set('');
     const currentProduct = this.productsSignal().find(product => product.id === id);
     const payload = {
       ...currentProduct,
@@ -108,13 +113,18 @@ export class ProductService {
           products.map(item => item.id === id ? product : item)
         );
       }),
+      finalize(() => this.loadingSignal.set(false)),
       catchError(error => this.handleError(error, 'Unable to update product.'))
     );
   }
 
   deleteProduct(id: number): Observable<void> {
+    this.loadingSignal.set(true);
+    this.errorSignal.set('');
+
     return this.http.delete<void>(`${this.apiUrl}/${id}`).pipe(
       tap(() => this.productsSignal.update(products => products.filter(p => p.id !== id))),
+      finalize(() => this.loadingSignal.set(false)),
       catchError(error => this.handleError(error, 'Unable to delete product.'))
     );
   }

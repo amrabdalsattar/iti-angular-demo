@@ -2,6 +2,7 @@ import { Component, OnInit, signal } from '@angular/core';
 import { RouterOutlet, RouterLink, Router, NavigationEnd, ActivatedRoute } from '@angular/router';
 import { ThemeToggleDirective } from '../directives/theme-toggle.directive';
 import { filter } from 'rxjs/operators';
+import { AuthService } from '../services/auth.service';
 
 @Component({
   selector: 'app-root',
@@ -13,7 +14,11 @@ export class App implements OnInit {
   protected readonly title = signal('iti-angular-demo');
   hideNavbar = signal(false);
 
-  constructor(private router: Router, private activatedRoute: ActivatedRoute) {}
+  constructor(
+    private router: Router,
+    private activatedRoute: ActivatedRoute,
+    public authService: AuthService
+  ) {}
 
   ngOnInit() {
     this.router.events

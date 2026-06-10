@@ -4,9 +4,18 @@
         <a routerLink="/" class="text-decoration-none text-body fs-4 fw-bold">
             ITI Shop
         </a>
-        <button appThemeToggle class="btn btn-outline-secondary d-flex align-items-center gap-2">
-            <span>Toggle Theme</span>
-        </button>
+        <div class="d-flex align-items-center gap-2">
+            @if (authService.currentUser(); as user) {
+            <span class="text-muted small d-none d-sm-inline">Hi, {{ user.name }}</span>
+            <button class="btn btn-outline-danger btn-sm" (click)="authService.logout()">Logout</button>
+            } @else {
+            <a routerLink="/login" class="btn btn-outline-primary btn-sm">Log In</a>
+            <a routerLink="/signup" class="btn btn-primary btn-sm">Sign Up</a>
+            }
+            <button appThemeToggle class="btn btn-outline-secondary btn-sm d-flex align-items-center gap-2">
+                <span>Toggle Theme</span>
+            </button>
+        </div>
     </div>
 </header>
 }
