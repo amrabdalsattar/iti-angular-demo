@@ -13,7 +13,7 @@ export class ProductDetails implements OnInit {
   selectedImage = signal<string>('');
   isZoomed = signal<boolean>(false);
 
-  constructor(private route: ActivatedRoute, private productService: ProductService) {}
+  constructor(private route: ActivatedRoute, private productService: ProductService) { }
 
   ngOnInit() {
     const idParam = this.route.snapshot.paramMap.get('id');
