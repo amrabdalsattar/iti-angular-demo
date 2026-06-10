@@ -1,4 +1,17 @@
 <div class="container py-4 products-page">
+  @if (isLoading()) {
+  <div class="d-flex justify-content-center align-items-center py-5">
+    <div class="spinner-border text-primary me-3" role="status" aria-hidden="true"></div>
+    <span class="fw-semibold">Loading products...</span>
+  </div>
+  } @else {
+  @if (errorMessage()) {
+  <div class="alert alert-danger d-flex justify-content-between align-items-center" role="alert">
+    <span>{{ errorMessage() }}</span>
+    <button class="btn btn-sm btn-outline-danger" (click)="productService.loadProducts()">Retry</button>
+  </div>
+  }
+
   <!-- ── Filter / Sort Bar ──────────────────────────────────────────── -->
   <div class="filter-bar card shadow-sm mb-4 p-3">
     <div class="row g-2 align-items-end">
@@ -180,4 +193,5 @@
     </article>
     }
   </div>
+  }
 </div>

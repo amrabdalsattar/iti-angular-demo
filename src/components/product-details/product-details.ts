@@ -1,6 +1,7 @@
 import { Component, OnInit, signal } from '@angular/core';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { ProductService } from '../../services/product.service';
+import { Product } from '../../models/product.model';
 
 @Component({
   selector: 'app-product-details',
@@ -9,9 +10,11 @@ import { ProductService } from '../../services/product.service';
   styleUrl: './product-details.css'
 })
 export class ProductDetails implements OnInit {
-  product = signal<ReturnType<ProductService['getProductById']>>(undefined);
+  product = signal<Product | undefined>(undefined);
   selectedImage = signal<string>('');
   isZoomed = signal<boolean>(false);
+  isLoading = this.productService.isLoading();
+  errorMessage = this.productService.getError();
 
   constructor(private route: ActivatedRoute, private productService: ProductService) { }
 
@@ -19,11 +22,10 @@ export class ProductDetails implements OnInit {
     const idParam = this.route.snapshot.paramMap.get('id');
     if (idParam) {
       const id = parseInt(idParam, 10);
-      const foundProduct = this.productService.getProductById(id);
-      this.product.set(foundProduct);
-      if (foundProduct) {
+      this.productService.getProductById(id).subscribe(foundProduct => {
+        this.product.set(foundProduct);
         this.selectedImage.set(foundProduct.thumbnail);
-      }
+      });
     }
   }
 

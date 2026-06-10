@@ -1,4 +1,4 @@
-import { Component, signal, computed, inject } from '@angular/core';
+import { Component, OnInit, signal, computed, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { DecimalPipe } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -12,11 +12,12 @@ import { ProductService } from '../../services/product.service';
   templateUrl: './products.html',
   styleUrl: './products.css'
 })
-export class Products {
-  private productService = inject(ProductService);
+export class Products implements OnInit {
+  productService = inject(ProductService);
 
-  // All products from service
   products = this.productService.getProducts();
+  isLoading = this.productService.isLoading();
+  errorMessage = this.productService.getError();
 
   // ── Filter / Sort state ──────────────────────────────────────────────────
   searchQuery = signal('');
@@ -79,6 +80,10 @@ export class Products {
 
   constructor() { }
 
+  ngOnInit(): void {
+    this.productService.loadProducts();
+  }
+
   // ── Filter helpers ───────────────────────────────────────────────────────
   clearFilters() {
     this.searchQuery.set('');
@@ -119,7 +124,7 @@ export class Products {
     const purSet = new Set(this.purchasedProducts());
     purSet.delete(productId);
     this.purchasedProducts.set(purSet);
-    this.productService.deleteProduct(productId);
+    this.productService.deleteProduct(productId).subscribe();
   }
 
   isPurchased(productId: number): boolean {

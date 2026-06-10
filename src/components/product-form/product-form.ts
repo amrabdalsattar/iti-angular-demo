@@ -12,6 +12,9 @@ import { ProductService } from '../../services/product.service';
 export class ProductFormComponent implements OnInit {
   isEditMode = signal(false);
   productId = signal<number | null>(null);
+  isLoading = this.productService.isLoading();
+  isSaving = signal(false);
+  errorMessage = this.productService.getError();
 
   productModel = {
     title: '',
@@ -33,22 +36,22 @@ export class ProductFormComponent implements OnInit {
     const idParam = this.route.snapshot.paramMap.get('id');
     if (idParam) {
       const id = parseInt(idParam, 10);
-      const product = this.productService.getProductById(id);
-      if (product) {
-        this.isEditMode.set(true);
-        this.productId.set(id);
-        this.productModel = {
-          title: product.title,
-          brand: product.brand || '',
-          category: product.category,
-          price: product.price,
-          stock: product.stock,
-          description: product.description,
-          thumbnail: product.thumbnail
-        };
-      } else {
-        this.router.navigate(['/error']);
-      }
+      this.productService.getProductById(id).subscribe({
+        next: product => {
+          this.isEditMode.set(true);
+          this.productId.set(id);
+          this.productModel = {
+            title: product.title,
+            brand: product.brand || '',
+            category: product.category,
+            price: product.price,
+            stock: product.stock,
+            description: product.description,
+            thumbnail: product.thumbnail
+          };
+        },
+        error: () => this.router.navigate(['/error'])
+      });
     }
   }
 
@@ -67,12 +70,15 @@ export class ProductFormComponent implements OnInit {
       stock: this.productModel.stock ?? 0
     };
 
-    if (this.isEditMode()) {
-      this.productService.updateProduct(this.productId()!, payload);
-    } else {
-      this.productService.addProduct(payload);
-    }
+    this.isSaving.set(true);
+    const request = this.isEditMode()
+      ? this.productService.updateProduct(this.productId()!, payload)
+      : this.productService.addProduct(payload);
 
-    this.router.navigate(['/']);
+    request.subscribe({
+      next: () => this.router.navigate(['/']),
+      error: () => this.isSaving.set(false),
+      complete: () => this.isSaving.set(false)
+    });
   }
 }

@@ -6,6 +6,16 @@
     <p class="text-center text-muted mb-4 subtitle">Fill out the information below to save the product.</p>
     <hr class="mb-4">
 
+    @if (isLoading()) {
+      <div class="d-flex justify-content-center align-items-center py-4">
+        <div class="spinner-border text-primary me-3" role="status" aria-hidden="true"></div>
+        <span class="fw-semibold">Loading product...</span>
+      </div>
+    } @else {
+    @if (errorMessage()) {
+      <div class="alert alert-danger" role="alert">{{ errorMessage() }}</div>
+    }
+
     <form #productForm="ngForm" (ngSubmit)="saveProduct(productForm)" novalidate>
       <!-- Title -->
       <div class="mb-3">
@@ -114,10 +124,14 @@
       <!-- Action Buttons -->
       <div class="d-flex justify-content-end gap-2 pt-3 border-top">
         <a routerLink="/" class="btn btn-outline-secondary px-4 py-2" style="border-radius: 0.5rem;">Cancel</a>
-        <button type="submit" class="btn btn-primary px-4 py-2" style="border-radius: 0.5rem;">
-          {{ isEditMode() ? 'Update Product' : 'Add Product' }}
+        <button type="submit" class="btn btn-primary px-4 py-2" style="border-radius: 0.5rem;" [disabled]="isSaving()">
+          @if (isSaving()) {
+            <span class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>
+          }
+          {{ isSaving() ? 'Saving...' : (isEditMode() ? 'Update Product' : 'Add Product') }}
         </button>
       </div>
     </form>
+    }
   </div>
 </div>

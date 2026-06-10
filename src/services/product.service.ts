@@ -1,22 +1,53 @@
+import { HttpClient } from '@angular/common/http';
 import { Injectable, signal } from '@angular/core';
+import { catchError, finalize, Observable, tap, throwError } from 'rxjs';
 import { Product } from '../models/product.model';
-import { PRODUCTS } from '../data/products';
 
 @Injectable({
   providedIn: 'root'
 })
 export class ProductService {
-  private productsSignal = signal<Product[]>(PRODUCTS);
+  private readonly apiUrl = 'http://localhost:3000/products';
+
+  private productsSignal = signal<Product[]>([]);
+  private loadingSignal = signal(false);
+  private errorSignal = signal('');
+
+  constructor(private http: HttpClient) {}
 
   getProducts() {
-    return this.productsSignal;
+    return this.productsSignal.asReadonly();
   }
 
-  getProductById(id: number): Product | undefined {
-    return this.productsSignal().find(p => p.id === id);
+  isLoading() {
+    return this.loadingSignal.asReadonly();
   }
 
-  addProduct(productData: Partial<Product>): void {
+  getError() {
+    return this.errorSignal.asReadonly();
+  }
+
+  loadProducts(): void {
+    this.loadingSignal.set(true);
+    this.errorSignal.set('');
+
+    this.http.get<Product[]>(this.apiUrl).pipe(
+      finalize(() => this.loadingSignal.set(false)),
+      catchError(error => this.handleError(error, 'Unable to load products. Make sure JSON Server is running.'))
+    ).subscribe(products => this.productsSignal.set(products));
+  }
+
+  getProductById(id: number): Observable<Product> {
+    this.loadingSignal.set(true);
+    this.errorSignal.set('');
+
+    return this.http.get<Product>(`${this.apiUrl}/${id}`).pipe(
+      finalize(() => this.loadingSignal.set(false)),
+      catchError(error => this.handleError(error, 'Unable to load this product.'))
+    );
+  }
+
+  addProduct(productData: Partial<Product>): Observable<Product> {
     const currentProducts = this.productsSignal();
     const newId = currentProducts.length > 0 ? Math.max(...currentProducts.map(p => p.id)) + 1 : 1;
     
@@ -50,35 +81,47 @@ export class ProductService {
       thumbnail: productData.thumbnail || 'https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&q=80&w=400'
     };
 
-    this.productsSignal.set([newProduct, ...currentProducts]);
-  }
-
-  updateProduct(id: number, updatedData: Partial<Product>): void {
-    this.productsSignal.update(products => 
-      products.map(p => {
-        if (p.id === id) {
-          const merged = {
-            ...p,
-            ...updatedData,
-            price: updatedData.price !== undefined ? Number(updatedData.price) : p.price,
-            stock: updatedData.stock !== undefined ? Number(updatedData.stock) : p.stock,
-            meta: {
-              ...p.meta,
-              updatedAt: new Date().toISOString()
-            }
-          };
-          merged.availabilityStatus = merged.stock > 0 ? 'In Stock' : 'Out Of Stock';
-          if (updatedData.thumbnail && (!updatedData.images || updatedData.images.length === 0 || updatedData.images[0] === p.thumbnail)) {
-            merged.images = [updatedData.thumbnail];
-          }
-          return merged;
-        }
-        return p;
-      })
+    return this.http.post<Product>(this.apiUrl, newProduct).pipe(
+      tap(product => this.productsSignal.set([product, ...currentProducts])),
+      catchError(error => this.handleError(error, 'Unable to add product.'))
     );
   }
 
-  deleteProduct(id: number): void {
-    this.productsSignal.update(products => products.filter(p => p.id !== id));
+  updateProduct(id: number, updatedData: Partial<Product>): Observable<Product> {
+    const currentProduct = this.productsSignal().find(product => product.id === id);
+    const payload = {
+      ...currentProduct,
+      ...updatedData,
+      price: updatedData.price !== undefined ? Number(updatedData.price) : currentProduct?.price,
+      stock: updatedData.stock !== undefined ? Number(updatedData.stock) : currentProduct?.stock,
+      availabilityStatus: Number(updatedData.stock ?? currentProduct?.stock ?? 0) > 0 ? 'In Stock' : 'Out Of Stock',
+      images: updatedData.thumbnail ? [updatedData.thumbnail] : currentProduct?.images,
+      meta: {
+        ...currentProduct?.meta,
+        updatedAt: new Date().toISOString()
+      }
+    };
+
+    return this.http.put<Product>(`${this.apiUrl}/${id}`, payload).pipe(
+      tap(product => {
+        this.productsSignal.update(products =>
+          products.map(item => item.id === id ? product : item)
+        );
+      }),
+      catchError(error => this.handleError(error, 'Unable to update product.'))
+    );
+  }
+
+  deleteProduct(id: number): Observable<void> {
+    return this.http.delete<void>(`${this.apiUrl}/${id}`).pipe(
+      tap(() => this.productsSignal.update(products => products.filter(p => p.id !== id))),
+      catchError(error => this.handleError(error, 'Unable to delete product.'))
+    );
+  }
+
+  private handleError(error: unknown, fallbackMessage: string): Observable<never> {
+    console.error(error);
+    this.errorSignal.set(fallbackMessage);
+    return throwError(() => new Error(fallbackMessage));
   }
 }

@@ -1,0 +1,28 @@
+.auth-page {
+  background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+}
+
+.auth-card {
+  max-width: 440px;
+  border-radius: 8px;
+}
+
+:host-context(.dark) .auth-page {
+  background: linear-gradient(135deg, #121212 0%, #1e1e1e 100%);
+}
+
+:host-context(.dark) .auth-card {
+  background-color: #212529;
+  border-color: #343a40;
+  color: #f8f9fa;
+}
+
+:host-context(.dark) .subtitle {
+  color: #adb5bd !important;
+}
+
+:host-context(.dark) .form-control {
+  background-color: #2b3035;
+  border-color: #495057;
+  color: #ffffff;
+}

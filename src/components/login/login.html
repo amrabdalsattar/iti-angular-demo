@@ -1,0 +1,60 @@
+<div class="auth-page py-5 px-3 min-vh-100">
+  <div class="card auth-card shadow-lg p-4 mx-auto">
+    <h2 class="mb-2 text-center fw-bold auth-title">Log In</h2>
+    <p class="text-center text-muted mb-4 subtitle">Welcome back to ITI Shop.</p>
+
+    @if (authService.errorMessage()) {
+      <div class="alert alert-danger" role="alert">{{ authService.errorMessage() }}</div>
+    }
+
+    <form [formGroup]="loginForm" (ngSubmit)="submit()" novalidate>
+      <div class="mb-3">
+        <label for="email" class="form-label fw-semibold">Email</label>
+        <input
+          id="email"
+          type="email"
+          class="form-control"
+          formControlName="email"
+          placeholder="you@example.com"
+          [class.is-invalid]="loginForm.controls.email.invalid && loginForm.controls.email.touched">
+        <div class="invalid-feedback">
+          @if (loginForm.controls.email.errors?.['required']) {
+            Email is required.
+          } @else if (loginForm.controls.email.errors?.['email']) {
+            Enter a valid email.
+          }
+        </div>
+      </div>
+
+      <div class="mb-4">
+        <label for="password" class="form-label fw-semibold">Password</label>
+        <input
+          id="password"
+          type="password"
+          class="form-control"
+          formControlName="password"
+          placeholder="Minimum 6 characters"
+          [class.is-invalid]="loginForm.controls.password.invalid && loginForm.controls.password.touched">
+        <div class="invalid-feedback">
+          @if (loginForm.controls.password.errors?.['required']) {
+            Password is required.
+          } @else if (loginForm.controls.password.errors?.['minlength']) {
+            Password must be at least 6 characters.
+          }
+        </div>
+      </div>
+
+      <button type="submit" class="btn btn-primary w-100 py-2" [disabled]="authService.isLoading()">
+        @if (authService.isLoading()) {
+          <span class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>
+        }
+        {{ authService.isLoading() ? 'Logging in...' : 'Log In' }}
+      </button>
+    </form>
+
+    <p class="text-center text-muted mt-4 mb-0">
+      New here?
+      <a routerLink="/signup" class="fw-semibold text-decoration-none">Create an account</a>
+    </p>
+  </div>
+</div>
