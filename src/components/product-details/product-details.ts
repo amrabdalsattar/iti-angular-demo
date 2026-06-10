@@ -1,4 +1,4 @@
-import { Component, OnInit, signal } from '@angular/core';
+import { Component, OnInit, inject, signal } from '@angular/core';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { ProductService } from '../../services/product.service';
 import { Product } from '../../models/product.model';
@@ -10,13 +10,14 @@ import { Product } from '../../models/product.model';
   styleUrl: './product-details.css'
 })
 export class ProductDetails implements OnInit {
+  private route = inject(ActivatedRoute);
+  private productService = inject(ProductService);
+
   product = signal<Product | undefined>(undefined);
   selectedImage = signal<string>('');
   isZoomed = signal<boolean>(false);
   isLoading = this.productService.isLoading();
   errorMessage = this.productService.getError();
-
-  constructor(private route: ActivatedRoute, private productService: ProductService) { }
 
   ngOnInit() {
     const idParam = this.route.snapshot.paramMap.get('id');

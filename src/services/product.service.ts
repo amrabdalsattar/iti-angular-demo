@@ -7,7 +7,7 @@ import { Product } from '../models/product.model';
   providedIn: 'root'
 })
 export class ProductService {
-  private readonly apiUrl = 'http://localhost:3000/products';
+  private readonly apiUrl = 'http://localhost:3001/products';
 
   private productsSignal = signal<Product[]>([]);
   private loadingSignal = signal(false);
@@ -42,6 +42,14 @@ export class ProductService {
     this.errorSignal.set('');
 
     return this.http.get<Product>(`${this.apiUrl}/${id}`).pipe(
+      tap(product => {
+        this.productsSignal.update(products => {
+          const exists = products.some(item => item.id === product.id);
+          return exists
+            ? products.map(item => item.id === product.id ? product : item)
+            : [product, ...products];
+        });
+      }),
       finalize(() => this.loadingSignal.set(false)),
       catchError(error => this.handleError(error, 'Unable to load this product.'))
     );

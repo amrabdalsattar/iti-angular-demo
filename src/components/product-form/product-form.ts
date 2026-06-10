@@ -1,4 +1,4 @@
-import { Component, OnInit, signal } from '@angular/core';
+import { Component, OnInit, inject, signal } from '@angular/core';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { FormsModule, NgForm } from '@angular/forms';
 import { ProductService } from '../../services/product.service';
@@ -10,6 +10,10 @@ import { ProductService } from '../../services/product.service';
   styleUrl: './product-form.css'
 })
 export class ProductFormComponent implements OnInit {
+  private route = inject(ActivatedRoute);
+  private router = inject(Router);
+  private productService = inject(ProductService);
+
   isEditMode = signal(false);
   productId = signal<number | null>(null);
   isLoading = this.productService.isLoading();
@@ -25,12 +29,6 @@ export class ProductFormComponent implements OnInit {
     description: '',
     thumbnail: ''
   };
-
-  constructor(
-    private route: ActivatedRoute,
-    private router: Router,
-    private productService: ProductService
-  ) {}
 
   ngOnInit() {
     const idParam = this.route.snapshot.paramMap.get('id');

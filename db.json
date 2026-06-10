@@ -1,15 +1,15 @@
 {
   "users": [
     {
-      "id": 1,
-      "name": "Demo User",
-      "email": "demo@iti.com",
-      "password": "123456"
+      "name": "Amr Abdelsattar",
+      "email": "amr@gmail.com",
+      "password": "123456",
+      "id": "bFj2haUdSnI"
     }
   ],
   "products": [
     {
-      "id": 1,
+      "id": "1",
       "title": "Essence Mascara Lash Princess",
       "description": "A popular mascara known for volumizing and lengthening effects with a long-lasting cruelty-free formula.",
       "category": "beauty",
@@ -17,7 +17,10 @@
       "discountPercentage": 10.48,
       "rating": 2.56,
       "stock": 99,
-      "tags": ["beauty", "mascara"],
+      "tags": [
+        "beauty",
+        "mascara"
+      ],
       "brand": "Essence",
       "sku": "BEA-ESS-001",
       "weight": 4,
@@ -38,11 +41,13 @@
         "barcode": "5784719087687",
         "qrCode": "https://cdn.dummyjson.com/public/qr-code.png"
       },
-      "images": ["https://cdn.dummyjson.com/product-images/beauty/essence-mascara-lash-princess/1.webp"],
+      "images": [
+        "https://cdn.dummyjson.com/product-images/beauty/essence-mascara-lash-princess/1.webp"
+      ],
       "thumbnail": "https://cdn.dummyjson.com/product-images/beauty/essence-mascara-lash-princess/thumbnail.webp"
     },
     {
-      "id": 2,
+      "id": "2",
       "title": "Eyeshadow Palette with Mirror",
       "description": "A versatile range of eyeshadow shades for creating eye looks, with a built-in mirror for on-the-go use.",
       "category": "beauty",
@@ -50,7 +55,10 @@
       "discountPercentage": 18.19,
       "rating": 2.86,
       "stock": 34,
-      "tags": ["beauty", "eyeshadow"],
+      "tags": [
+        "beauty",
+        "eyeshadow"
+      ],
       "brand": "Glamour Beauty",
       "sku": "BEA-GLA-002",
       "weight": 9,
@@ -71,11 +79,13 @@
         "barcode": "9170275171413",
         "qrCode": "https://cdn.dummyjson.com/public/qr-code.png"
       },
-      "images": ["https://cdn.dummyjson.com/product-images/beauty/eyeshadow-palette-with-mirror/1.webp"],
+      "images": [
+        "https://cdn.dummyjson.com/product-images/beauty/eyeshadow-palette-with-mirror/1.webp"
+      ],
       "thumbnail": "https://cdn.dummyjson.com/product-images/beauty/eyeshadow-palette-with-mirror/thumbnail.webp"
     },
     {
-      "id": 3,
+      "id": "3",
       "title": "Calvin Klein CK One",
       "description": "A classic unisex fragrance known for a fresh clean scent that works well for everyday wear.",
       "category": "fragrances",
@@ -83,7 +93,10 @@
       "discountPercentage": 1.89,
       "rating": 4.37,
       "stock": 29,
-      "tags": ["fragrances", "perfumes"],
+      "tags": [
+        "fragrances",
+        "perfumes"
+      ],
       "brand": "Calvin Klein",
       "sku": "FRA-CAL-003",
       "weight": 7,
@@ -111,7 +124,7 @@
       "thumbnail": "https://cdn.dummyjson.com/product-images/fragrances/calvin-klein-ck-one/thumbnail.webp"
     },
     {
-      "id": 4,
+      "id": "4",
       "title": "Annibale Colombo Bed",
       "description": "A luxurious bed frame with elegant construction and a refined bedroom presence.",
       "category": "furniture",
@@ -119,7 +132,10 @@
       "discountPercentage": 8.57,
       "rating": 4.77,
       "stock": 0,
-      "tags": ["furniture", "beds"],
+      "tags": [
+        "furniture",
+        "beds"
+      ],
       "brand": "Annibale Colombo",
       "sku": "FUR-ANN-004",
       "weight": 8,
@@ -140,11 +156,13 @@
         "barcode": "7113807059215",
         "qrCode": "https://cdn.dummyjson.com/public/qr-code.png"
       },
-      "images": ["https://cdn.dummyjson.com/product-images/furniture/annibale-colombo-bed/1.webp"],
+      "images": [
+        "https://cdn.dummyjson.com/product-images/furniture/annibale-colombo-bed/1.webp"
+      ],
       "thumbnail": "https://cdn.dummyjson.com/product-images/furniture/annibale-colombo-bed/thumbnail.webp"
     },
     {
-      "id": 5,
+      "id": "5",
       "title": "Apple",
       "description": "Fresh crisp apples, perfect for snacking, baking, or adding sweetness to salads.",
       "category": "groceries",
@@ -152,7 +170,9 @@
       "discountPercentage": 12.62,
       "rating": 4.19,
       "stock": 8,
-      "tags": ["fruits"],
+      "tags": [
+        "fruits"
+      ],
       "brand": "Fresh Farms",
       "sku": "GRO-APP-005",
       "weight": 2,
@@ -173,8 +193,11 @@
         "barcode": "2517819903837",
         "qrCode": "https://cdn.dummyjson.com/public/qr-code.png"
       },
-      "images": ["https://cdn.dummyjson.com/product-images/groceries/apple/1.webp"],
+      "images": [
+        "https://cdn.dummyjson.com/product-images/groceries/apple/1.webp"
+      ],
       "thumbnail": "https://cdn.dummyjson.com/product-images/groceries/apple/thumbnail.webp"
     }
-  ]
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
 }
