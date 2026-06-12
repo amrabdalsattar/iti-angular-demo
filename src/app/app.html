@@ -21,5 +21,20 @@
 }
 
 <main class="container py-4">
+    @if (globalState.errorMessage()) {
+    <div class="alert alert-danger alert-dismissible fade show" role="alert">
+        {{ globalState.errorMessage() }}
+        <button type="button" class="btn-close" (click)="globalState.setError(null)" aria-label="Close"></button>
+    </div>
+    }
+
+    @if (globalState.isLoading()) {
+    <div class="d-flex justify-content-center my-4">
+        <div class="spinner-border text-primary" role="status">
+            <span class="visually-hidden">Loading...</span>
+        </div>
+    </div>
+    }
+
     <router-outlet></router-outlet>
 </main>

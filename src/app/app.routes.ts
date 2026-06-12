@@ -1,18 +1,19 @@
 import { Routes } from '@angular/router';
-import { Products } from '../components/products/products';
-import { ProductDetails } from '../components/product-details/product-details';
-import { ProductFormComponent } from '../components/product-form/product-form';
-import { ErrorComponent } from '../components/error/error';
-import { LoginComponent } from '../components/login/login';
-import { SignupComponent } from '../components/signup/signup';
+import { authGuard } from './guards/auth.guard';
 
 export const routes: Routes = [
-  { path: '', component: Products },
-  { path: 'login', component: LoginComponent },
-  { path: 'signup', component: SignupComponent },
-  { path: 'product/new', component: ProductFormComponent },
-  { path: 'product/:id', component: ProductDetails },
-  { path: 'product/:id/edit', component: ProductFormComponent },
-  { path: 'error', component: ErrorComponent, data: { hideNavbar: true } },
+  { path: 'login', loadComponent: () => import('../components/login/login').then(m => m.LoginComponent) },
+  { path: 'signup', loadComponent: () => import('../components/signup/signup').then(m => m.SignupComponent) },
+  { 
+    path: '',
+    canActivateChild: [authGuard],
+    children: [
+      { path: '', loadComponent: () => import('../components/products/products').then(m => m.Products) },
+      { path: 'product/new', loadComponent: () => import('../components/product-form/product-form').then(m => m.ProductFormComponent) },
+      { path: 'product/:id', loadComponent: () => import('../components/product-details/product-details').then(m => m.ProductDetails) },
+      { path: 'product/:id/edit', loadComponent: () => import('../components/product-form/product-form').then(m => m.ProductFormComponent) },
+    ]
+  },
+  { path: 'error', loadComponent: () => import('../components/error/error').then(m => m.ErrorComponent), data: { hideNavbar: true } },
   { path: '**', redirectTo: 'error' }
 ];

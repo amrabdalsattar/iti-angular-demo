@@ -1,8 +1,9 @@
-import { Component, OnInit, signal } from '@angular/core';
+import { Component, OnInit, signal, inject } from '@angular/core';
 import { RouterOutlet, RouterLink, Router, NavigationEnd, ActivatedRoute } from '@angular/router';
 import { ThemeToggleDirective } from '../directives/theme-toggle.directive';
 import { filter } from 'rxjs/operators';
 import { AuthService } from '../services/auth.service';
+import { GlobalStateService } from '../services/global-state.service';
 
 @Component({
   selector: 'app-root',
@@ -13,6 +14,7 @@ import { AuthService } from '../services/auth.service';
 export class App implements OnInit {
   protected readonly title = signal('iti-angular-demo');
   hideNavbar = signal(false);
+  globalState = inject(GlobalStateService);
 
   constructor(
     private router: Router,

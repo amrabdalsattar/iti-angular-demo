@@ -128,69 +128,75 @@
 
   <!-- ── Product List ───────────────────────────────────────────────── -->
   <div class="product-list">
-    @for (product of filteredProducts(); track product.id) {
-    <article class="product-list-item" [class.product-list-item-selected]="isSelected(product.id)">
+    @defer (on interaction) {
+      @for (product of filteredProducts(); track product.id) {
+      <article class="product-list-item" [class.product-list-item-selected]="isSelected(product.id)">
 
-      <!-- Image Section -->
-      <div class="product-list-media bg-light">
-        <img [src]="product.thumbnail" [alt]="product.title" appImgZoom [routerLink]="['/product', product.id]">
-        <span class="badge product-stock-badge" [class.bg-success]="product.stock > 0"
-          [class.bg-danger]="product.stock === 0">
-          {{ product.stock > 0 ? 'In Stock (' + product.stock + ')' : 'Out Of Stock' }}
-        </span>
-      </div>
-
-      <div class="product-list-content">
-        <div class="product-list-main">
-          <div class="product-meta text-muted small">
-            <span class="fw-bold">{{ product.brand }}</span>
-            <span>{{ product.category }}</span>
-          </div>
-
-          <h5 class="product-title cursor-pointer" [routerLink]="['/product', product.id]">
-            {{ product.title }}
-          </h5>
-
-          <p class="product-description text-secondary small">
-            @if (isDescriptionExpanded(product.id)) {
-            {{ product.description }}
-            } @else {
-            {{ product.description | truncateWords }}
-            }
-            <button (click)="toggleDescription(product.id)"
-              class="btn btn-link btn-sm p-0 ms-1 text-decoration-none fw-bold">
-              {{ isDescriptionExpanded(product.id) ? 'Show Less' : 'See More' }}
-            </button>
-          </p>
+        <!-- Image Section -->
+        <div class="product-list-media bg-light">
+          <img [src]="product.thumbnail" [alt]="product.title" appImgZoom [routerLink]="['/product', product.id]">
+          <span class="badge product-stock-badge" [class.bg-success]="product.stock > 0"
+            [class.bg-danger]="product.stock === 0">
+            {{ product.stock > 0 ? 'In Stock (' + product.stock + ')' : 'Out Of Stock' }}
+          </span>
         </div>
 
-        <div class="product-list-side">
-          <div class="product-price">${{ product.price }}</div>
+        <div class="product-list-content">
+          <div class="product-list-main">
+            <div class="product-meta text-muted small">
+              <span class="fw-bold">{{ product.brand }}</span>
+              <span>{{ product.category }}</span>
+            </div>
 
-          <div class="form-check product-check">
-            <input type="checkbox" [checked]="isSelected(product.id)" (change)="toggleSelection(product.id, $event)"
-              class="form-check-input" id="check-{{ product.id }}">
-            <label class="form-check-label text-muted small" for="check-{{ product.id }}">
-              Select Product
-            </label>
+            <h5 class="product-title cursor-pointer" [routerLink]="['/product', product.id]">
+              {{ product.title }}
+            </h5>
+
+            <p class="product-description text-secondary small">
+              @if (isDescriptionExpanded(product.id)) {
+              {{ product.description }}
+              } @else {
+              {{ product.description | truncateWords }}
+              }
+              <button (click)="toggleDescription(product.id)"
+                class="btn btn-link btn-sm p-0 ms-1 text-decoration-none fw-bold">
+                {{ isDescriptionExpanded(product.id) ? 'Show Less' : 'See More' }}
+              </button>
+            </p>
           </div>
 
-          <div class="product-actions">
-            <a [routerLink]="['/product', product.id]" class="btn btn-outline-secondary btn-sm">Details</a>
-            <a [routerLink]="['/product', product.id, 'edit']" class="btn btn-outline-primary btn-sm">Edit</a>
-            <button (click)="deleteProduct(product.id)" class="btn btn-outline-danger btn-sm">Delete</button>
+          <div class="product-list-side">
+            <div class="product-price">${{ product.price }}</div>
 
-            @if (product.stock === 0) {
-            <button class="btn btn-secondary btn-sm" disabled>Out Of Stock</button>
-            } @else if (isPurchased(product.id)) {
-            <button class="btn btn-success btn-sm" disabled>Bought</button>
-            } @else {
-            <button (click)="buyProduct(product.id)" class="btn btn-primary btn-sm">Buy</button>
-            }
+            <div class="form-check product-check">
+              <input type="checkbox" [checked]="isSelected(product.id)" (change)="toggleSelection(product.id, $event)"
+                class="form-check-input" id="check-{{ product.id }}">
+              <label class="form-check-label text-muted small" for="check-{{ product.id }}">
+                Select Product
+              </label>
+            </div>
+
+            <div class="product-actions">
+              <a [routerLink]="['/product', product.id]" class="btn btn-outline-secondary btn-sm">Details</a>
+              <a [routerLink]="['/product', product.id, 'edit']" class="btn btn-outline-primary btn-sm">Edit</a>
+              <button (click)="deleteProduct(product.id)" class="btn btn-outline-danger btn-sm">Delete</button>
+
+              @if (product.stock === 0) {
+              <button class="btn btn-secondary btn-sm" disabled>Out Of Stock</button>
+              } @else if (isPurchased(product.id)) {
+              <button class="btn btn-success btn-sm" disabled>Bought</button>
+              } @else {
+              <button (click)="buyProduct(product.id)" class="btn btn-primary btn-sm">Buy</button>
+              }
+            </div>
           </div>
         </div>
+      </article>
+      }
+    } @placeholder {
+      <div class="text-center py-4">
+        <button class="btn btn-primary btn-lg">Show Products</button>
       </div>
-    </article>
     }
   </div>
   }
